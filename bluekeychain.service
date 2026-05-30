@@ -1,0 +1,19 @@
+[Unit]
+Description=BlueKeyChain Bluetooth proximity unlock
+After=graphical-session.target bluetooth.target dbus-user-session.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=python3 /usr/local/lib/bluekeychain/main.py
+Wants=graphical-session.target dbus.service bluetooth.target
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+ReadWritePaths=/tmp
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical-session.target
